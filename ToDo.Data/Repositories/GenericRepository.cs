@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 using ToDo.Data.Context;
 using ToDo.Service.Interfaces.Repositories;
 
@@ -23,6 +24,11 @@ namespace ToDo.Data.Repositories
             return await _dbSet.ToListAsync();
         }
 
+        public async Task<bool> ExistsAsync(
+            Expression<Func<T,bool>> predicate)
+        {
+            return await _dbSet.AnyAsync(predicate);
+        }
         public void Add(T entity)
         {
             _dbSet.Add(entity);
