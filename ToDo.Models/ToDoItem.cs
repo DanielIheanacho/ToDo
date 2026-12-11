@@ -1,4 +1,4 @@
-﻿namespace ToDo.Models.Models
+﻿namespace ToDo.Models
 {
     public class ToDoItem
     {

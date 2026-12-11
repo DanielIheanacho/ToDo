@@ -1,5 +1,5 @@
 ﻿using ToDo.Data.Context;
-using ToDo.Models.Models;
+using ToDo.Models;
 using ToDo.Service.Interfaces;
 using ToDo.Service.Interfaces.Repositories;
 

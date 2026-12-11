@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ToDo.Models.Models;
+using ToDo.Models;
 
 namespace ToDo.Data.Configurations
 {

@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using ToDo.Models;
 using ToDo.Models.DTOs.Users;
-using ToDo.Models.Models;
 using ToDo.Service.Constants;
 using ToDo.Service.Interfaces;
 using ToDo.Service.Results;
 
-namespace ToDo.Service.Services
+namespace ToDo.Service
 {
     public class UserService : IUserService
     {

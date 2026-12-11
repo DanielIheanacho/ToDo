@@ -1,4 +1,4 @@
-﻿using ToDo.Models.Models;
+﻿using ToDo.Models;
 using ToDo.Service.Interfaces.Repositories;
 
 namespace ToDo.Service.Interfaces

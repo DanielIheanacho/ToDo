@@ -7,7 +7,6 @@ namespace ToDo.Service.Interfaces.Repositories
         Task<T?> GetByIdAsync(params object[] keyvalues);
         Task<IReadOnlyList<T>> GetAllAsync();
         Task<bool> ExistsAsync(Expression<Func<T, bool>> predicate);
-        Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate);
         void Add(T entity);
         void Update(T entity);
         void Delete(T entity);
