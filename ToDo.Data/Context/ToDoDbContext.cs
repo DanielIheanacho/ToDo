@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ToDo.Models.Models;
+using ToDo.Models;
 
 namespace ToDo.Data.Context
 {
