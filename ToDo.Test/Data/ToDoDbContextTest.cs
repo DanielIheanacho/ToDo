@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using NUnit.Framework;
 using ToDo.Data.Context;
 using ToDo.Models;
+using ToDo.Models.Models;
 
 namespace ToDo.Tests.Data
 {
