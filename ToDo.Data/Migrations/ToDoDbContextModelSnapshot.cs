@@ -45,7 +45,7 @@ namespace ToDo.Data.Migrations
 
                     b.HasIndex("ToDoItemId");
 
-                    b.ToTable("Steps");
+                    b.ToTable("Steps", (string)null);
                 });
 
             modelBuilder.Entity("ToDo.Models.ToDoItem", b =>
@@ -77,7 +77,7 @@ namespace ToDo.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("ToDoItems");
+                    b.ToTable("ToDoItems", (string)null);
                 });
 
             modelBuilder.Entity("ToDo.Models.User", b =>
@@ -123,7 +123,7 @@ namespace ToDo.Data.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("ToDo.Models.Step", b =>
