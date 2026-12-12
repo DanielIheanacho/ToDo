@@ -1,4 +1,4 @@
-﻿namespace ToDo.Models
+﻿namespace ToDo.Models.Models
 {
     public class User
     {
