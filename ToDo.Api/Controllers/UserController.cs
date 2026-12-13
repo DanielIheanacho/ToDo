@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using ToDo.Models.DTOs.Users;
 using ToDo.Service.Interfaces;
 
@@ -26,7 +25,7 @@ namespace ToDo.Api.Controllers
         {
             var result = await _userService.RegisterAsync(registerUserDto);
 
-            if(!result.IsSuccess)
+            if (!result.IsSuccess)
             {
                 return Conflict(new
                 {
