@@ -35,6 +35,8 @@ builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 
+builder.Services.AddScoped<IToDoItemService, ToDoItemService>();
+
 builder.Services.AddControllers();
 
 builder.Services

@@ -1,0 +1,46 @@
+﻿using ToDo.Models.DTOs.ToDoItems;
+using ToDo.Models.Models;
+using ToDo.Service.Interfaces;
+using ToDo.Service.Results;
+
+namespace ToDo.Service.Services
+{
+    public class ToDoItemService : IToDoItemService
+    {
+        private readonly IUnitOfWork _unitOfWork;
+
+        public ToDoItemService(
+            IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        public async Task<Result<ToDoItemResponseDto>> CreateAsync(
+            CreateToDoItemDto createToDoItemDto,
+            int userId)
+        {
+            var toDoItem = new ToDoItem
+            {
+                UserId = userId,
+                Title = createToDoItemDto.Title.Trim(),
+                DueDate = createToDoItemDto.DueDate,
+                DueTime = createToDoItemDto.DueTime
+            };
+
+            _unitOfWork.ToDoItems.Add(toDoItem);
+
+            await _unitOfWork.SaveChangesAsync();
+
+            var response = new ToDoItemResponseDto
+            {
+                ToDoItemId = toDoItem.ToDoItemId,
+                Title = toDoItem.Title,
+                CompletedAt = toDoItem.CompletedAt,
+                DueDate = toDoItem.DueDate,
+                DueTime = toDoItem.DueTime
+            };
+
+            return Result<ToDoItemResponseDto>.Success(response);
+        }
+    }
+}
