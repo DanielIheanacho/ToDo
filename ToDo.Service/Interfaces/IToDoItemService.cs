@@ -8,6 +8,9 @@ namespace ToDo.Service.Interfaces
         Task<Result<ToDoItemResponseDto>> CreateAsync(
             CreateToDoItemDto createToDoItem,
             int userId);
-        
+        Task<Result<List<ToDoItemResponseDto>>> GetAllAsync(
+            int userId);
+        Task<Result<ToDoItemResponseDto>> GetByIdAsync(
+            int toDoItemId, int userId);
     }
 }

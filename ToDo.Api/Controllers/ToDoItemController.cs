@@ -31,5 +31,45 @@ namespace ToDo.Api.Controllers
 
             return StatusCode(StatusCodes.Status201Created, result.Value);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAllAsync()
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!int.TryParse(userIdClaim, out int userId))
+            {
+                return Unauthorized();
+            }
+
+            var result = await _toDoItemService.GetAllAsync(userId);
+
+            return Ok(result.Value);
+        }
+
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetByIdAsync(int id)
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!int.TryParse(userIdClaim, out int userId))
+            {
+                return Unauthorized();
+            }
+
+            var result = await _toDoItemService.GetByIdAsync(
+                id,
+                userId);
+
+            if (!result.IsSuccess)
+            {
+                return NotFound(new
+                {
+                    result.ErrorCode,
+                    result.ErrorMessage
+                });
+            }
+
+            return Ok(result.Value);
+        }
     }
 }

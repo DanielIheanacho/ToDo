@@ -42,5 +42,54 @@ namespace ToDo.Service.Services
 
             return Result<ToDoItemResponseDto>.Success(response);
         }
+
+        public async Task<Result<List<ToDoItemResponseDto>>> GetAllAsync(
+            int userId)
+        {
+            var itemList = await _unitOfWork.ToDoItems
+                .FindAsync(u => u.UserId == userId);
+
+            var itemListResponse = new List<ToDoItemResponseDto>();
+
+            foreach (ToDoItem toDoItem in itemList)
+            {
+                itemListResponse.Add(
+                    new ToDoItemResponseDto
+                    {
+                        ToDoItemId = toDoItem.ToDoItemId,
+                        Title = toDoItem.Title,
+                        CompletedAt = toDoItem.CompletedAt,
+                        DueDate = toDoItem.DueDate,
+                        DueTime = toDoItem.DueTime
+                    });
+            }
+
+            return Result<List<ToDoItemResponseDto>>.Success(itemListResponse);
+        }
+
+        public async Task<Result<ToDoItemResponseDto>> GetByIdAsync(
+           int toDoItemId,
+           int userId)
+        {
+            var toDoItem = await _unitOfWork.ToDoItems.FirstOrDefaultAsync(
+                t => t.ToDoItemId == toDoItemId && t.UserId == userId);
+
+            if (toDoItem == null)
+            {
+                return Result<ToDoItemResponseDto>.Failure(
+                    "Invalid Id",
+                    "Can't get a ToDoItem with an invalid id");
+            }
+
+            var response = new ToDoItemResponseDto
+            {
+                ToDoItemId = toDoItem.ToDoItemId,
+                Title = toDoItem.Title,
+                CompletedAt = toDoItem.CompletedAt,
+                DueDate = toDoItem.DueDate,
+                DueTime = toDoItem.DueTime
+            };
+            return Result<ToDoItemResponseDto>.Success(response);
+        }
     }
 }
