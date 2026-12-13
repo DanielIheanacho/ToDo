@@ -16,5 +16,6 @@ namespace ToDo.Service.Interfaces
             int toDoItemId,
             int userId,
             UpdateToDoItemDto updateToDoItemDto);
+        Task<Result<bool>> DeleteAsync(int toDoitemId, int userId);
     }
 }

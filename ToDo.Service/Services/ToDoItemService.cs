@@ -123,5 +123,25 @@ namespace ToDo.Service.Services
 
             return Result<ToDoItemResponseDto>.Success(response);
         }
+
+        public async Task<Result<bool>> DeleteAsync(int toDoItemId, int userId)
+        {
+            var toDoItem = await _unitOfWork.ToDoItems
+                .FirstOrDefaultAsync(
+                t => t.ToDoItemId == toDoItemId && t.UserId == userId);
+
+            if (toDoItem == null)
+            {
+                return Result<bool>.Failure(
+                    "Invalid Id",
+                    "Cannot delete a task with invalid Id");
+            }
+
+            _unitOfWork.ToDoItems.Delete(toDoItem);
+
+            await _unitOfWork.SaveChangesAsync();
+
+            return Result<bool>.Success(true);
+        }
     }
 }
