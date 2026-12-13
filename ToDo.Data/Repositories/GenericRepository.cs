@@ -19,6 +19,11 @@ namespace ToDo.Data.Repositories
             return await _dbSet.FindAsync(keyValues);
         }
 
+        public async Task<IReadOnlyList<T>> FindAsync(Expression<Func<T, bool>> predicate)
+        {
+            return await _dbSet.Where(predicate).ToListAsync();
+        }
+
         public async Task<IReadOnlyList<T>> GetAllAsync()
         {
             return await _dbSet.ToListAsync();
