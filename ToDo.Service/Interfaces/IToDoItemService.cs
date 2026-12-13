@@ -12,5 +12,9 @@ namespace ToDo.Service.Interfaces
             int userId);
         Task<Result<ToDoItemResponseDto>> GetByIdAsync(
             int toDoItemId, int userId);
+        Task<Result<ToDoItemResponseDto>> UpdateAsync(
+            int toDoItemId,
+            int userId,
+            UpdateToDoItemDto updateToDoItemDto);
     }
 }

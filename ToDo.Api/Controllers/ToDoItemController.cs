@@ -71,5 +71,34 @@ namespace ToDo.Api.Controllers
 
             return Ok(result.Value);
         }
+
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> UpdateAsync(
+            int id,
+            [FromBody] UpdateToDoItemDto updateToDoItemDto)
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!int.TryParse(userIdClaim, out int userId))
+            {
+                return Unauthorized();
+            }
+
+            var result = await _toDoItemService.UpdateAsync(
+                id,
+                userId,
+                updateToDoItemDto);
+
+            if (!result.IsSuccess)
+            {
+                return NotFound(new
+                {
+                    result.ErrorCode,
+                    result.ErrorMessage
+                });
+            }
+
+            return Ok(result.Value);
+        }
     }
 }

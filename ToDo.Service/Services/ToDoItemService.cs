@@ -91,5 +91,37 @@ namespace ToDo.Service.Services
             };
             return Result<ToDoItemResponseDto>.Success(response);
         }
+
+        public async Task<Result<ToDoItemResponseDto>> UpdateAsync(
+            int toDoItemId,
+            int userId,
+            UpdateToDoItemDto updateToDoItemDto)
+        {
+            var toDoItem = await _unitOfWork.ToDoItems.FirstOrDefaultAsync(
+                t => t.ToDoItemId == toDoItemId && t.UserId == userId);
+
+            if (toDoItem == null)
+            {
+                return Result<ToDoItemResponseDto>.Failure(
+                    "Invalid Id",
+                    "Can't Update a ToDoItem with an invalid id");
+            }
+
+            toDoItem.Title = updateToDoItemDto.Title.Trim();
+            toDoItem.DueDate = updateToDoItemDto.DueDate;
+            toDoItem.DueTime = updateToDoItemDto.DueTime;
+
+            var response = new ToDoItemResponseDto
+            {
+                ToDoItemId = toDoItem.ToDoItemId,
+                Title = toDoItem.Title,
+                DueDate = toDoItem.DueDate,
+                DueTime = toDoItem.DueTime
+            };
+
+            await _unitOfWork.SaveChangesAsync();
+
+            return Result<ToDoItemResponseDto>.Success(response);
+        }
     }
 }
