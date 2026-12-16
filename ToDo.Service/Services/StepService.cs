@@ -112,5 +112,52 @@ namespace ToDo.Service.Services
 
             return Result<StepResponseDto>.Success(stepResponse);
         }
+
+        public async Task<Result<StepResponseDto>> UpdateAsync(
+        int taskId,
+        int stepId,
+        int userId,
+        UpdateStepDto updateStepDto)
+        {
+            var task = await _unitOfWork.ToDoItems.FirstOrDefaultAsync(
+                t => t.ToDoItemId == taskId && t.UserId == userId);
+
+            if (task == null)
+            {
+                return Result<StepResponseDto>.Failure(
+                    "Invalid Task",
+                    "The specified task does not exist or you do not have permission to access it.");
+            }
+
+            var step = await _unitOfWork.Steps.FirstOrDefaultAsync(
+                s => s.StepId == stepId && s.ToDoItemId == task.ToDoItemId);
+
+            if (step == null)
+            {
+                return Result<StepResponseDto>.Failure(
+                    "Invalid Step",
+                    "The specified step does not exist within this task.");
+            }
+
+            if (string.IsNullOrWhiteSpace(updateStepDto.Title))
+            {
+                return Result<StepResponseDto>.Failure(
+                    "Invalid Title",
+                    "Step title cannot be empty.");
+            }
+
+            step.Title = updateStepDto.Title.Trim();
+
+            await _unitOfWork.SaveChangesAsync();
+
+            var stepResponse = new StepResponseDto
+            {
+                StepId = step.StepId,
+                ToDoItemId = step.ToDoItemId,
+                Title = step.Title
+            };
+
+            return Result<StepResponseDto>.Success(stepResponse);
+        }
     }
 }

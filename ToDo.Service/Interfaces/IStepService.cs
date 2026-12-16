@@ -16,5 +16,10 @@ namespace ToDo.Service.Interfaces
             int stepId,
             int taskId,
             int userId);
+        Task<Result<StepResponseDto>> UpdateAsync(
+            int stepId,
+            int taskId,
+            int userId,
+            UpdateStepDto updateStepDto);
     }
 }

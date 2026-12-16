@@ -102,5 +102,37 @@ namespace ToDo.Api.Controllers
 
             return Ok(result.Value);
         }
+
+        // PUT: api/todoitem/{taskId}/steps/{stepId}
+        [HttpPut("{stepId:int}")]
+        public async Task<IActionResult> UpdateAsync(
+            int taskId,
+            int stepId,
+            [FromBody] UpdateStepDto updateStepDto)
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!int.TryParse(userIdClaim, out int userId))
+            {
+                return Unauthorized();
+            }
+
+            var result = await _stepService.UpdateAsync(
+                taskId,
+                stepId,
+                userId,
+                updateStepDto);
+
+            if (!result.IsSuccess)
+            {
+                return NotFound(new
+                {
+                    result.ErrorCode,
+                    result.ErrorMessage
+                });
+            }
+
+            return Ok(result.Value);
+        }
     }
 }
