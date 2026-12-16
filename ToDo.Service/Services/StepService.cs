@@ -159,5 +159,37 @@ namespace ToDo.Service.Services
 
             return Result<StepResponseDto>.Success(stepResponse);
         }
+
+        public async Task<Result<bool>> DeleteAsync(
+        int taskId,
+        int stepId,
+        int userId)
+        {
+            var task = await _unitOfWork.ToDoItems.FirstOrDefaultAsync(
+                t => t.ToDoItemId == taskId && t.UserId == userId);
+
+            if (task == null)
+            {
+                return Result<bool>.Failure(
+                    "Invalid Task",
+                    "The specified task does not exist or you do not have permission to access it.");
+            }
+
+            var step = await _unitOfWork.Steps.FirstOrDefaultAsync(
+                s => s.StepId == stepId && s.ToDoItemId == task.ToDoItemId);
+
+            if (step == null)
+            {
+                return Result<bool>.Failure(
+                    "Invalid Step",
+                    "The specified step does not exist within this task.");
+            }
+
+            _unitOfWork.Steps.Delete(step);
+
+            await _unitOfWork.SaveChangesAsync();
+
+            return Result<bool>.Success(true);
+        }
     }
 }

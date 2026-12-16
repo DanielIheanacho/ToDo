@@ -21,5 +21,9 @@ namespace ToDo.Service.Interfaces
             int taskId,
             int userId,
             UpdateStepDto updateStepDto);
+        Task<Result<bool>> DeleteAsync(
+            int stepId,
+            int taskId,
+            int userId);
     }
 }

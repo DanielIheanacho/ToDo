@@ -134,5 +134,35 @@ namespace ToDo.Api.Controllers
 
             return Ok(result.Value);
         }
+
+        // DELETE: api/todoitem/{taskId}/steps/{stepId}
+        [HttpDelete("{stepId:int}")]
+        public async Task<IActionResult> DeleteAsync(
+            int taskId,
+            int stepId)
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!int.TryParse(userIdClaim, out int userId))
+            {
+                return Unauthorized();
+            }
+
+            var result = await _stepService.DeleteAsync(
+                taskId,
+                stepId,
+                userId);
+
+            if (!result.IsSuccess)
+            {
+                return NotFound(new
+                {
+                    result.ErrorCode,
+                    result.ErrorMessage
+                });
+            }
+
+            return NoContent();
+        }
     }
 }
