@@ -37,6 +37,8 @@ builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 
 builder.Services.AddScoped<IToDoItemService, ToDoItemService>();
 
+builder.Services.AddScoped<IStepService, StepService>();
+
 builder.Services.AddControllers();
 
 builder.Services
