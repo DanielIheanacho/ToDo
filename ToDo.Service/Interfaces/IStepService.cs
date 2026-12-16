@@ -9,5 +9,12 @@ namespace ToDo.Service.Interfaces
             int taskId,
             int userId,
             CreateStepDto createStepDto);
+        Task<Result<List<StepResponseDto>>> GetAllAsync(
+            int taskId,
+            int userId);
+        Task<Result<StepResponseDto>> GetByIdAsync(
+            int stepId,
+            int taskId,
+            int userId);
     }
 }

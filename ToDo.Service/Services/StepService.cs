@@ -51,5 +51,66 @@ namespace ToDo.Service.Services
             return Result<StepResponseDto>.Success(stepResponse);
         }
 
+        public async Task<Result<List<StepResponseDto>>> GetAllAsync(
+        int taskId,
+        int userId)
+        {
+           var task = await _unitOfWork.ToDoItems.FirstOrDefaultAsync(
+                t => t.ToDoItemId == taskId && t.UserId == userId);
+
+            if (task == null)
+            {
+                return Result<List<StepResponseDto>>.Failure(
+                    "Invalid Task",
+                    "The specified task does not exist or you do not have permission to access it.");
+            }
+
+            var steps = await _unitOfWork.Steps.FindAsync(
+                s => s.ToDoItemId == task.ToDoItemId);
+
+            var stepResponses = steps.Select(step => new StepResponseDto
+            {
+                StepId = step.StepId,
+                ToDoItemId = step.ToDoItemId,
+                Title = step.Title
+            }).ToList();
+
+            return Result<List<StepResponseDto>>.Success(stepResponses);
+        }
+
+        public async Task<Result<StepResponseDto>> GetByIdAsync(
+        int taskId,
+        int stepId,
+        int userId)
+        {
+            var task = await _unitOfWork.ToDoItems.FirstOrDefaultAsync(
+                t => t.ToDoItemId == taskId && t.UserId == userId);
+
+            if (task == null)
+            {
+                return Result<StepResponseDto>.Failure(
+                    "Invalid Task",
+                    "The specified task does not exist or you do not have permission to access it.");
+            }
+
+            var step = await _unitOfWork.Steps.FirstOrDefaultAsync(
+                s => s.StepId == stepId && s.ToDoItemId == task.ToDoItemId);
+
+            if (step == null)
+            {
+                return Result<StepResponseDto>.Failure(
+                    "Invalid Step",
+                    "The specified step does not exist within this task.");
+            }
+
+            var stepResponse = new StepResponseDto
+            {
+                StepId = step.StepId,
+                ToDoItemId = step.ToDoItemId,
+                Title = step.Title
+            };
+
+            return Result<StepResponseDto>.Success(stepResponse);
+        }
     }
 }
